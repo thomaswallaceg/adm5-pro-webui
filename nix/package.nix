@@ -37,9 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 2;
-    # Replace with the real hash: build once and copy the "got:" value from the error.
-    hash = lib.fakeHash;
+    fetcherVersion = 5;
+    # Update when pnpm-lock.yaml changes: set to lib.fakeHash, build, copy the "got:" value.
+    hash = "sha256-82RcglbWihqe40VJAzVjZ8FRXkp9L5IMxCG+m0QBLbI=";
   };
 
   buildPhase = ''
